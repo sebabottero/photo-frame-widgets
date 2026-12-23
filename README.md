@@ -40,4 +40,4 @@ Rules for people and agents are in [`AGENTS.md`](AGENTS.md). Rules marked `E:` a
 - Nothing else leaves the frame. No analytics, no accounts, no keys.
 
 ## Credits
-Bundled font: Inter (SIL Open Font License 1.1).
+Bundled font: Inter, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Its licence text is not bundled yet: add it next to `app/assets/inter.ttf` when convenient.

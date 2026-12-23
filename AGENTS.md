@@ -22,8 +22,8 @@ Every rule is either `E:` (a test fails CI when it breaks) or ends with `(until 
 - Every `WindowManager.addView` is wrapped in try/catch with a retry. Why: at boot the window may not be ready and an uncaught exception kills the clock and weather too. (until 2027-03-31)
 - Network and EXIF work never run on the main thread, and failures never throw out of a timer. Why: the three overlays share one process; one crash takes all down. (until 2027-03-31)
 - Nothing secret in the repo (no bot token, no keystore, no APK, no chat or user ids). Why: the repo is private today but may not stay so. `.gitignore` covers files; the rest is review. (until 2027-03-31)
-- Code, comments and docs are in English. The strings the frame shows to the family (Spanish month names, "Lluvia", "Mín") stay Spanish on purpose.
-- Never turn a red test green by loosening the assertion or skipping the test.
+- Code, comments and docs are in English. The strings the frame shows to the family (Spanish month names, "Lluvia", "Mín") stay Spanish on purpose. Why: the owner asked for English repo, Spanish display. (until 2027-03-31)
+- Never turn a red test green by loosening the assertion or skipping the test. (standing rule, not testable)
 
 ## Risk tiers
 | Tier | Examples | Review before merge |

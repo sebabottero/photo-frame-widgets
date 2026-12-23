@@ -10,7 +10,7 @@ Verdict then: fix first. Status now:
 | MED: weather stale check only ran in the failure path; a hung fetch froze the old data | Fixed: one 30 s `tick()` on `elapsedRealtime`, 40 s fetch deadline |
 | LOW: unguarded `WeatherIcon.onDraw` | Fixed: wrapped in try/catch |
 | LOW: `BootReceiver` and `KeepAlive` exported | Fixed: `exported=false`, now an architecture test |
-| LOW: `ClockService.onDestroy` `removeView` unguarded | Not verified as fixed |
+| LOW: `ClockService.onDestroy` `removeView` unguarded | Fixed: wrapped in try/catch |
 | LOW: weather waits up to 5 min after TIME_SET or connectivity back | Open (the tick retries every 30 s until the first success) |
 | Real reboot never evidenced at review time | Done twice since: clock and weather return alone |
 

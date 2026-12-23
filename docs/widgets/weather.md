@@ -6,7 +6,7 @@ A small panel at the top left: a drawn icon, the current temperature, and, only 
 `WeatherOverlay.java` (fetch, timers, layout) and `WeatherIcon.java` (the icons, drawn with `Canvas` and `Path`, no image assets, no emoji).
 
 ## What it shows
-- Icon: sun or moon (by day or night), partly cloudy, cloud, rain, storm, snow, fog. WMO weather codes map as: 0 clear, 1-2 partly cloudy, 3 cloud, 45/48 fog, 51-67 and 80-82 rain, 71-77 and 85-86 snow, 95+ storm.
+- Icon: sun or moon (by day or night), partly cloudy, cloud, rain, storm, snow, fog. WMO weather codes map in `WeatherIcon.kindFor`: 0 clear, 1-2 partly cloudy, 3 cloud, 45/48 fog, 71-77 and 85-86 snow, 95+ storm, and every other code (drizzle, rain, freezing rain, showers) is rain.
 - Temperature: current, in degrees C.
 - Warning line, never two at once, rain wins over cold:
   - `Lluvia 18h`: precipitation probability of at least 50% (`RAIN_PROB`) in the next 12 hours, with the first hour that reaches it.
