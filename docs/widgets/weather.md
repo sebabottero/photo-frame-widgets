@@ -9,7 +9,7 @@ A small panel at the top left: a drawn icon, the current temperature, and, only 
 - Icon: sun or moon (by day or night), partly cloudy, cloud, rain, storm, snow, fog. WMO weather codes map in `WeatherIcon.kindFor`: 0 clear, 1-2 partly cloudy, 3 cloud, 45/48 fog, 71-77 and 85-86 snow, 95+ storm, and every other code (drizzle, rain, freezing rain, showers) is rain.
 - Temperature: current, in degrees C.
 - Warning line, never two at once, rain wins over cold:
-  - `Lluvia 18h`: precipitation probability of at least 50% (`RAIN_PROB`) in the next 12 hours, with the first hour that reaches it.
+  - `Lluvia a las 18` (`a la 1`): precipitation probability of at least 50% (`RAIN_PROB`) in the next 12 hours, with the first hour that reaches it.
   - `Mín 4°`: no rain, and the 12-hour minimum is 5 C or lower (`COLD_MAX`).
 - Icon colors: sun `#FFCA28`, moon `#FFE082`, rain drops `#4FC3F7`, bolt yellow, clouds grey `#C9D0D6` (white only in "partly cloudy"), snow and fog white. A cloud is one `Path` so there are no shadow seams.
 
@@ -35,6 +35,6 @@ An independent review found the unguarded `addView`, the stale check living only
 | Item | State |
 |---|---|
 | Night, storm, snow and fog icons on the real frame | Only seen in an HTML preview. Confirm when the weather changes |
-| Warning cosmetics (`Lluvia 16h` for an hour already begun, `0h` at midnight) | Not fixed, low |
+| Warning cosmetics (`Lluvia a las 16` for an hour already begun, `a las 0` at midnight) | Not fixed, low |
 | Refresh on TIME_SET and connectivity | Not done; the 30 s tick already retries until the first success |
 | Trust store | Android 6 lacks the ISRG Root X1; works today. If Open-Meteo changes CA the fetch fails silently and the box hides after 90 min |

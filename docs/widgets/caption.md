@@ -1,19 +1,19 @@
 # Photo caption overlay
 
-A chip at the top right with the city and the date of the photo that is on screen. Two lines: pin + city (30 sp), then the date under it (30 sp, white at 95%; fully opaque when there is no city). Kept modest: the photo is the protagonist, but it must be readable from across the room.
+A chip at the top right with the city and the date of the photo that is on screen. Two lines: pin + city (30 sp), then how long ago it was taken (30 sp, regular weight; bold when there is no city). No box behind: a halo on the text (`docs/decisions/006-text-halo-no-boxes.md`). Kept modest: the photo is the protagonist, but it must be readable from across the room.
 
 ## Where
 - `PhotoCaption.java`: the overlay, the log reader, EXIF, the city lookup and its cache, retries.
-- `CaptionLogic.java`: pure functions (log-line regex, date format, city pick, cache key). Covered by `tests/com/botter/frame/CaptionLogicTest.java`.
+- `CaptionLogic.java`: pure functions (log-line regex, date format, relative date, city pick, cache key). Covered by `tests/com/botter/frame/CaptionLogicTest.java`.
 - `ClockService.showCaption()` starts it next to the weather overlay; `onDestroy` hides it.
 
 ## What it shows
 | Photo has | Chip |
 |---|---|
-| GPS and date | pin + city, date below: `Alcalá de los Gazules` / `7 may 2023` |
+| GPS and date | pin + city, date below: `Alcalá de los Gazules` / `Hace 3 años · mayo` |
 | Date only | the date alone, one line, no pin |
 | Neither | no chip at all (view `INVISIBLE`, not `GONE`: a collapsed `wrap_content` window is not repainted on Android 6 and the old caption stayed) |
-Date format is `D mon YYYY` with the month abbreviated in Spanish (it is what the family reads). Only the city is used: no museum or street names.
+The second line, seen from today: `Hace 3 años · mayo`; `Hoy hace 1 año` on the anniversary; `En agosto` for this year; `Hoy`; and `Hace 1 año · diciembre` for the same month a year ago. The plain date (`7 may 2023`, Spanish month) is shown while the frame clock is not set (before 2026) or for a photo dated in the future. The text is computed when the photo appears. Only the city is used: no museum or street names.
 
 ## How it works
 1. The factory app logs one line per photo change (tag `frame-aml`, twice per photo, see `docs/frame.md`). The app runs `logcat -v brief frame-aml:D *:S` in a thread, with a 300 ms debounce; the same id twice is a no-op. This needs the `READ_LOGS` grant.
@@ -33,9 +33,9 @@ Cities longer than the window end with an ellipsis. `Alcalá de los Gazules` fit
 | What | Value | Constant |
 |---|---|---|
 | Text | city 30 sp, date 30 sp, pin 34 dp | `CITY_SP`, `DATE_SP`, `PIN_DP` |
-| Text color | city `0xFFFFFFFF`; date `0xF2FFFFFF` (95%) with a city, `0xFFFFFFFF` alone | in `build()` and where the date is set |
+| Text color | white; second line regular under a city, bold alone | in `build()` and `setChip()` |
 | Padding | left 12, right 16, vertical 9 dp; gap 6 dp | `PAD_L`, `PAD_R`, `PAD_V`, `GAP` |
-| Chip | 30% black background `0x4D000000` (same as the other panels), corner radius 20 dp, pin color `#FF7043` drawn with `Path` | in `build()` |
+| Chip | No background; halo from `Halo.java`; pin color `#FF7043` drawn with `Path` | in `build()` |
 | Window | 16 dp margin, 520 dp wide | `MARGIN`, `MAX_W` |
 | Timing | debounce 300 ms, retry 30 s, 1.1 s between Nominatim calls | `DEBOUNCE_MS`, `RETRY_MS`, `MIN_GAP_MS` |
 

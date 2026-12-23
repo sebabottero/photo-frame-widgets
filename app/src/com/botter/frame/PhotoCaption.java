@@ -8,7 +8,6 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.media.ExifInterface;
 import android.os.Handler;
 import android.os.Looper;
@@ -28,11 +27,11 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.Locale;
+import java.util.Calendar;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-// Overlay: small chip, top right: "<pin> City" over "21 oct 2023" for the photo the factory app is showing.
+// Overlay: small chip, top right: "<pin> City" over "Hace 3 años · mayo" for the photo the factory app is showing.
 // The current photo comes from the factory app's log (tag frame-aml; needs the READ_LOGS grant). The date and GPS
 // come from the photo's EXIF, the city from Nominatim (cached on disk). No data at all = no chip.
 // Every failure is swallowed: the caption must never take the clock down. Disk, network and logcat stay off the UI thread.
@@ -110,7 +109,7 @@ public class PhotoCaption {
 
         pin = new PinView(ctx);
         city = text(CITY_SP, inter, d, 0xFFFFFFFF);
-        date = text(DATE_SP, inter, d, 0xF2FFFFFF); // .95
+        date = text(DATE_SP, inter, d, 0xFFFFFFFF); // weight set in setChip()
         date.setGravity(Gravity.LEFT);
         city.setGravity(Gravity.LEFT);
         city.setSingleLine(true);
@@ -130,10 +129,8 @@ public class PhotoCaption {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.LEFT);
         box.setPadding((int) (PAD_L * d), (int) (PAD_V * d), (int) (PAD_R * d), (int) (PAD_V * d));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0x4D000000); // same as clock and weather
-        bg.setCornerRadius(20 * d);
-        box.setBackground(bg);
+        box.setClipChildren(false); // no box behind: the halo may reach past each line
+        row1.setClipChildren(false);
         box.addView(row1);
         dateLp = new LinearLayout.LayoutParams(-2, -2);
         dateLp.topMargin = (int) (2 * d);
@@ -143,6 +140,7 @@ public class PhotoCaption {
         // Fixed-width, transparent window (not touchable): the chip grows inside it, so a longer city never
         // gets cut by a window that was measured when the chip held less text.
         FrameLayout rootView = new FrameLayout(ctx);
+        rootView.setClipChildren(false);
         rootView.addView(box, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.RIGHT));
 
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
@@ -164,13 +162,12 @@ public class PhotoCaption {
     }
 
     private TextView text(int sp, Typeface f, float d, int color) {
-        TextView t = new TextView(ctx);
+        TextView t = new Halo.Text(ctx);
         t.setTextSize(sp);
         t.setTypeface(f);
         t.getPaint().setFakeBoldText(true);
         t.setTextColor(color);
         t.setIncludeFontPadding(false);
-        t.setShadowLayer(8 * d, 0, 2 * d, Color.BLACK);
         t.setGravity(Gravity.CENTER);
         return t;
     }
@@ -244,8 +241,8 @@ public class PhotoCaption {
                 if (!ph.video) {
                     try {
                         ExifInterface ex = new ExifInterface(ph.path);
-                        d = CaptionLogic.formatDate(ex.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL));
-                        if (d == null) d = CaptionLogic.formatDate(ex.getAttribute(ExifInterface.TAG_DATETIME));
+                        d = when(ex.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL));
+                        if (d == null) d = when(ex.getAttribute(ExifInterface.TAG_DATETIME));
                         float[] f = new float[2];
                         if (ex.getLatLong(f) && !(f[0] == 0 && f[1] == 0)) ll = new double[]{f[0], f[1]};
                     } catch (Throwable ignored) {
@@ -254,6 +251,12 @@ public class PhotoCaption {
                 lookup(ph.id, d, ll, myGen);
             }
         });
+    }
+
+    private static String when(String exif) {
+        Calendar now = Calendar.getInstance();
+        return CaptionLogic.whenText(exif, now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1,
+                now.get(Calendar.DAY_OF_MONTH));
     }
 
     private void lookup(final String id, final String d, final double[] ll, final int myGen) {
@@ -361,7 +364,7 @@ public class PhotoCaption {
             }
             if (d != null) {
                 date.setText(d);
-                date.setTextColor(c != null ? 0xF2FFFFFF : 0xFFFFFFFF); // date alone is fully opaque
+                date.getPaint().setFakeBoldText(c == null); // regular under the city, bold when it is all there is
                 dateW = (int) Math.ceil(date.getPaint().measureText(d)) + pad;
                 dateLp.width = dateW;
                 dateLp.leftMargin = c != null ? pinGap : 0; // under the city, not under the pin
@@ -383,6 +386,7 @@ public class PhotoCaption {
 
         PinView(Context c) {
             super(c);
+            setLayerType(LAYER_TYPE_SOFTWARE, null); // needed for shadow on canvas drawing
             orange.setColor(0xFFFF7043);
             white.setColor(Color.WHITE);
             path.moveTo(12, 2);
@@ -399,7 +403,11 @@ public class PhotoCaption {
                 float s = Math.min(getWidth(), getHeight()) / 24f;
                 cv.save();
                 cv.scale(s, s);
-                cv.drawPath(path, orange);
+                float d = getResources().getDisplayMetrics().density;
+                for (int i = 0; i < Halo.PASSES; i++) {
+                    Halo.apply(orange, i, d);
+                    cv.drawPath(path, orange);
+                }
                 cv.drawCircle(12, 9, 2.6f, white);
                 cv.restore();
             } catch (Throwable ignored) {
