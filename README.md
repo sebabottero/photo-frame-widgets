@@ -1,6 +1,6 @@
 # photo-frame-widgets
 
-An Android app for a Whale/Zeasn **EPT-105** digital photo frame (Android 6.0.1, 800x1280 portrait). It draws three small overlays on top of the frame's own photo slideshow, without touching the factory app:
+An Android app that draws three small overlays on top of a digital photo frame's own slideshow, without touching the factory app. Built and tested on a Whale/Zeasn **EPT-105** (Android 6.0.1, 800x1280 portrait). The clock and weather are generic; the photo caption is Zeasn-specific (see [Status](#status-and-disclaimer)):
 
 | Overlay | Where | Shows |
 |---|---|---|
@@ -22,6 +22,15 @@ Facts about the device and its quirks: [`docs/frame.md`](docs/frame.md) and [`do
 
 ## Status and disclaimer
 - Tested on one device only: the EPT-105 running Android 6.0.1 with factory app `com.zeasn.frame` 5.1.6. Other frames or firmware may not work.
+- Portability, in theory (untested on other devices):
+
+  | Overlay | On other Android 6+ frames or tablets | Why |
+  |---|---|---|
+  | Clock | Should work | Plain overlay window, nothing device-specific |
+  | Weather | Should work | Only needs the network and your `FRAME_LAT`/`FRAME_LON` |
+  | Photo caption | Zeasn only | Detects the photo change from the factory app's log line (`frame-aml`), which also gives it the photo path. Another frame needs its own photo-change signal |
+
+  Sizes are tuned for 800x1280 at 160 dpi; other screens may need the constants adjusted. Reports and patches for other frames are welcome.
 - It relies on a hack: it reads the factory app's lines in the system log (`READ_LOGS`, granted over `adb`) to know which photo is on screen. A firmware update can break it.
 - Independent project, not affiliated with or endorsed by Whale or Zeasn. Product and company names belong to their owners and are used only to name the device.
 - Provided as is, without warranty (see `LICENSE`). You install it on your own device at your own risk; the undo for every change is in `docs/operations.md`.

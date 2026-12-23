@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Three always-on overlays (clock, weather, photo caption) in one Android 6 app, drawn over the factory photo slideshow of a Whale/Zeasn EPT-105 digital frame. Plain Java, no Gradle, no libraries.
+Three always-on overlays (clock, weather, photo caption) in one Android 6 app, drawn over the factory photo slideshow of a Whale/Zeasn EPT-105 digital frame (the only device tested). Clock and weather are device-generic; the caption depends on the Zeasn log line `frame-aml`. Plain Java, no Gradle, no libraries.
 
 ## Commands
 - Done = this is green: `scripts/verify.sh` (architecture rules, logic tests, then the real APK build).
