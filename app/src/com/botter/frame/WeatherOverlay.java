@@ -27,7 +27,8 @@ import java.net.URL;
 // Every failure is swallowed: the weather must never take the clock down.
 public class WeatherOverlay {
     // Tune here (dp == px at 160 dpi).
-    static final double LAT = 40.4168, LON = -3.7038; // Madrid
+    // The location is not in the source: scripts/build.sh generates Location (FRAME_LAT / FRAME_LON) at build time.
+    static final double LAT = Location.LAT, LON = Location.LON;
     static final int TEMP_SP = 60, WARN_SP = 24, ICON_DP = 64, MARGIN = 16;
     static final int RAIN_PROB = 50;      // % that counts as "rain"
     static final int COLD_MAX = 5;        // night minimum (deg C) that triggers the cold warning

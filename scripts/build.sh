@@ -9,9 +9,18 @@ SDK="${ANDROID_SDK:-/opt/homebrew/share/android-commandlinetools}"
 BT="${BUILD_TOOLS:-$SDK/build-tools/34.0.0}"
 JAR="${ANDROID_JAR:-$SDK/platforms/android-35/android.jar}"
 OUT=build
+# The weather location is a build variable, never in the repo: FRAME_LAT / FRAME_LON in the environment,
+# or in location.local.env (gitignored, two lines: FRAME_LAT=.. and FRAME_LON=..).
+[ -f location.local.env ] && . ./location.local.env
+: "${FRAME_LAT:?set FRAME_LAT (e.g. 40.4168) or put it in location.local.env}"
+: "${FRAME_LON:?set FRAME_LON (e.g. -3.7038) or put it in location.local.env}"
+python3 -I -c "import sys; a,o=float(sys.argv[1]),float(sys.argv[2]); sys.exit(0 if -90<=a<=90 and -180<=o<=180 else 1)" "$FRAME_LAT" "$FRAME_LON" \
+  || { echo "FRAME_LAT / FRAME_LON must be decimal degrees (lat -90..90, lon -180..180)"; exit 1; }
 KEYSTORE="$OUT/debug.keystore" # generated here, never committed
 rm -rf "$OUT/classes" "$OUT/dex" "$OUT/base.apk"; mkdir -p "$OUT/classes" "$OUT/dex"
-javac -nowarn -source 8 -target 8 -cp "$JAR" -d "$OUT/classes" app/src/com/botter/frame/*.java > "$OUT/javac.log" 2>&1 \
+GEN="$OUT/gen/com/botter/frame"; rm -rf "$OUT/gen"; mkdir -p "$GEN"
+printf 'package com.botter.frame;\nfinal class Location {\n    static final double LAT = %s, LON = %s;\n}\n' "$FRAME_LAT" "$FRAME_LON" > "$GEN/Location.java"
+javac -nowarn -source 8 -target 8 -cp "$JAR" -d "$OUT/classes" app/src/com/botter/frame/*.java "$GEN/Location.java" > "$OUT/javac.log" 2>&1 \
   || { cat "$OUT/javac.log"; echo "JAVAC FAILED"; exit 1; }
 "$BT/d8" --lib "$JAR" --min-api 23 --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
 "$BT/aapt2" link -o "$OUT/base.apk" --manifest app/AndroidManifest.xml -I "$JAR"

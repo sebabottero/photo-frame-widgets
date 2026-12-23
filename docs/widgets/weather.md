@@ -16,7 +16,7 @@ A small panel at the top left: a drawn icon, the current temperature, and, only 
 ## Values
 | What | Value | Constant |
 |---|---|---|
-| Location | Alcalá de los Gazules, Sevilla (40.4168, -3.7038) | `LAT`, `LON` |
+| Location | Build variables `FRAME_LAT`, `FRAME_LON` (env, or `location.local.env`, gitignored). Not in the repo | `Location.LAT`, `Location.LON` (generated) |
 | Sizes | temperature 60 sp, warning 24 sp, icon 64 dp, margin 16 dp | `TEMP_SP`, `WARN_SP`, `ICON_DP`, `MARGIN` |
 | Refresh | every 30 min; retry every 5 min after a failure | `REFRESH_MS`, `RETRY_MS` |
 | Stale data | hidden when older than 90 min | `STALE_MS` |
