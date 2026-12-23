@@ -40,7 +40,7 @@ public class PhotoCaption {
     // Tune here (dp == px at 160 dpi).
     // Top right, between the weather panel (ends at x~205) and the right margin: ~520 dp max, longer cities get "...".
     static final int MARGIN = 16, MAX_W = 520;
-    static final int CITY_SP = 32, DATE_SP = 27, PIN_DP = 34, GAP = 6, PAD_L = 12, PAD_R = 16, PAD_V = 9;
+    static final int CITY_SP = 30, DATE_SP = 30, PIN_DP = 34, GAP = 6, PAD_L = 12, PAD_R = 16, PAD_V = 9;
     static final long DEBOUNCE_MS = 300, RETRY_MS = 30 * 1000L, MIN_GAP_MS = 1100; // Nominatim: max 1 request/s
     // Forks: change this to identify your own app (Nominatim usage policy asks for a User-Agent that names the app).
     static final String UA = "photo-frame-widgets/1.0";
@@ -110,7 +110,7 @@ public class PhotoCaption {
 
         pin = new PinView(ctx);
         city = text(CITY_SP, inter, d, 0xFFFFFFFF);
-        date = text(DATE_SP, inter, d, 0xD9FFFFFF); // .85
+        date = text(DATE_SP, inter, d, 0xF2FFFFFF); // .95
         date.setGravity(Gravity.LEFT);
         city.setGravity(Gravity.LEFT);
         city.setSingleLine(true);
@@ -340,7 +340,9 @@ public class PhotoCaption {
         try {
             if (chip == null) return;
             if (d == null && c == null) {
-                chip.setVisibility(View.GONE);
+                // INVISIBLE, not GONE: with GONE the wrap_content window collapses and Android 6 does not repaint it,
+                // so the previous photo's caption stayed on screen.
+                chip.setVisibility(View.INVISIBLE);
                 return;
             }
             float dp = ctx.getResources().getDisplayMetrics().density;
@@ -359,7 +361,7 @@ public class PhotoCaption {
             }
             if (d != null) {
                 date.setText(d);
-                date.setTextColor(c != null ? 0xD9FFFFFF : 0xF2FFFFFF); // date alone is a bit brighter
+                date.setTextColor(c != null ? 0xF2FFFFFF : 0xFFFFFFFF); // date alone is fully opaque
                 dateW = (int) Math.ceil(date.getPaint().measureText(d)) + pad;
                 dateLp.width = dateW;
                 dateLp.leftMargin = c != null ? pinGap : 0; // under the city, not under the pin
