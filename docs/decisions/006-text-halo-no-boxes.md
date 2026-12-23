@@ -7,9 +7,9 @@ The three overlays sat on a 30% black box. On bright photos white text on that b
 
 ## Decision
 - No background boxes. Every glyph and icon gets the same halo (`Halo.java`): soft glow, drop shadow and a tight dark edge.
-- The caption's second line says how long ago: `Hace 3 años · mayo`, `Hoy hace 1 año`, `En agosto`, `Hoy`. It is regular weight under a city, bold when alone. Text sizes did not change.
+- The caption's second line says how long ago: `Hace 3 años · mayo`, `Hoy hace 1 año`, `En agosto` (this year only), `Hoy`. Years are calendar years, so year and month identify the photo. It is regular weight under a city, bold when alone. Text sizes did not change.
 - While the frame clock is not set (year before 2026) or the photo is dated in the future, the plain date is shown.
-- The rain warning reads `Lluvia a las 18`.
+- The rain warning reads `Lluvia a las 18`, in regular weight as the second line.
 
 ## Why
 The owner does not want darker boxes; legibility on light photos has to come from the text itself.

@@ -13,7 +13,7 @@ A chip at the top right with the city and the date of the photo that is on scree
 | GPS and date | pin + city, date below: `Alcalá de los Gazules` / `Hace 3 años · mayo` |
 | Date only | the date alone, one line, no pin |
 | Neither | no chip at all (view `INVISIBLE`, not `GONE`: a collapsed `wrap_content` window is not repainted on Android 6 and the old caption stayed) |
-The second line, seen from today: `Hace 3 años · mayo`; `Hoy hace 1 año` on the anniversary; `En agosto` for this year; `Hoy`; and `Hace 1 año · diciembre` for the same month a year ago. The plain date (`7 may 2023`, Spanish month) is shown while the frame clock is not set (before 2026) or for a photo dated in the future. The text is computed when the photo appears. Only the city is used: no museum or street names.
+The second line, seen from today: `Hace 3 años · mayo`; `Hoy hace 1 año` on the anniversary; `En agosto` for this year; `Hoy`. Years are calendar years: a 2023 photo seen in 2026 is `Hace 3 años`. The plain date (`7 may 2023`, Spanish month) is shown while the frame clock is not set (before 2026) or for a photo dated in the future. The text is computed when the photo appears. Only the city is used: no museum or street names.
 
 ## How it works
 1. The factory app logs one line per photo change (tag `frame-aml`, twice per photo, see `docs/frame.md`). The app runs `logcat -v brief frame-aml:D *:S` in a thread, with a 300 ms debounce; the same id twice is a no-op. This needs the `READ_LOGS` grant.

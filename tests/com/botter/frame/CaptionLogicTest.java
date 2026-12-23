@@ -46,13 +46,15 @@ public class CaptionLogicTest {
         eq("Hace 1 año · agosto", when("2025:08:14 10:00:00"), "one year, singular");
         eq("Hoy hace 1 año", when("2025:12:23 10:00:00"), "anniversary");
         eq("Hoy hace 4 años", when("2022:12:23 10:00:00"), "anniversary plural");
-        eq("Hace 2 años · diciembre", when("2023:12:24 10:00:00"), "day before the third anniversary");
+        eq("Hace 3 años · diciembre", when("2023:12:24 10:00:00"), "calendar years, also before the anniversary");
         eq("En agosto", when("2026:08:01 10:00:00"), "this year");
         eq("En febrero", when("2026:02:01 10:00:00"), "this year, early");
         eq("Hoy", when("2026:12:23 08:00:00"), "today");
         eq("Hace 1 año · diciembre", when("2025:12:30 10:00:00"), "same month last year never reads as this month");
+        eq("Hace 1 año · agosto", CaptionLogic.whenText("2025:08:14 10:00:00", 2026, 3, 15), "last year under 12 months ago is not this year");
+        eq("Hace 1 año · febrero", CaptionLogic.whenText("2026:02:10 10:00:00", 2027, 1, 15), "seen in january");
         eq("24 dic 2026", when("2026:12:24 10:00:00"), "future photo date: plain date");
-        eq("7 may 2023", CaptionLogic.whenText("2023:05:07 10:00:00", 2023, 2, 3), "frame clock not set yet: plain date");
+        eq("7 may 2021", CaptionLogic.whenText("2021:05:07 10:00:00", 2023, 2, 3), "frame clock not set yet: plain date");
         eq(null, when("0000:00:00 00:00:00"), "no date");
         eq(null, when(null), "null date");
 

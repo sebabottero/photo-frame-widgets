@@ -46,15 +46,10 @@ public class CaptionLogic {
         if (p == null) return null;
         int now = year * 10000 + month * 100 + day;
         if (year < MIN_CLOCK_YEAR || p[0] * 10000 + p[1] * 100 + p[2] > now) return formatDate(exif);
-        boolean sameMonth = p[1] == month, sameDay = sameMonth && p[2] == day;
-        int years = year - p[0];
-        if (month < p[1] || (sameMonth && day < p[2])) years--; // anniversary not reached yet
+        boolean sameDay = p[1] == month && p[2] == day;
+        int years = year - p[0]; // calendar years, so "Hace 3 años · mayo" always means that May
         String name = MONTH_NAMES[p[1] - 1];
-        if (years == 0) {
-            if (sameDay) return "Hoy";
-            // "En diciembre" in December would read as this month, not the one a year ago
-            return sameMonth && p[0] < year ? "Hace 1 año · " + name : "En " + name;
-        }
+        if (years == 0) return sameDay ? "Hoy" : "En " + name;
         String ago = years == 1 ? "1 año" : years + " años";
         return sameDay ? "Hoy hace " + ago : "Hace " + ago + " · " + name;
     }
