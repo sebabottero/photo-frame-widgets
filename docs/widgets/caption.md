@@ -49,7 +49,7 @@ The first design was a bottom-left chip on one line (`Sevilla · 21 oct 2023`). 
 | Item | State |
 |---|---|
 | Reboot test of the chip | Pending: do it with the procedure in `docs/operations.md` |
-| "No data = no chip" re-check after the layout rewrite | Visual check was inconclusive (the slideshow replaced the injected photo within seconds). Covered only by the logic tests |
+| "No data = no chip" re-check after the layout rewrite | Checked on the frame on 2026-12-23 with a simulated photo without EXIF: with `GONE` the old caption stayed, with `INVISIBLE` it cleared |
 | The chip keeps the last logged photo while the factory app shows the clock face | Accepted: the log has no "photo mode" signal |
 | Photos with a wrong date (for example the download date) | Not measured |
 | Minors from the review, not fixed | Logcat process race in `hide()`; the executor is never shut down; one worker serves both EXIF and network; no backoff on HTTP 429/5xx; the offline and TLS retry path was never exercised on the frame |

@@ -18,6 +18,7 @@ Three always-on overlays (clock, weather, photo caption) in one Android 6 app, d
 Every rule is either `E:` (a test fails CI when it breaks) or ends with `(until YYYY-MM-DD)`: by that date, test it or delete it.
 - E: `CaptionLogic` imports nothing from `android.*`. Why: it is tested on the JVM with no device. Test: `ArchitectureTest.captionLogicIsPure`.
 - E: the caption window has a fixed width, never `WRAP_CONTENT`. Why: on Android 6 it keeps the previous photo's width and cuts the city. Test: `ArchitectureTest.captionWindowHasFixedWidth`.
+- E: the caption chip is hidden with `INVISIBLE`, never `GONE`. Why: on Android 6 the collapsed window is not repainted and the old caption stays. Test: `ArchitectureTest.captionChipIsNeverGone`.
 - E: `BootReceiver` and `KeepAlive` are `exported=false`. Why: other apps on the frame could start or stop the overlays. Test: `ArchitectureTest.onlyClockServiceIsExported`.
 - Every `WindowManager.addView` is wrapped in try/catch with a retry. Why: at boot the window may not be ready and an uncaught exception kills the clock and weather too. (until 2027-03-31)
 - Network and EXIF work never run on the main thread, and failures never throw out of a timer. Why: the three overlays share one process; one crash takes all down. (until 2027-03-31)
