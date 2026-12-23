@@ -57,7 +57,7 @@ Rules for people and agents are in [`AGENTS.md`](AGENTS.md). Rules marked `E:` a
 ## Credits
 - Place names: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, data under the ODbL, served by Nominatim.
 - Weather: [Open-Meteo](https://open-meteo.com/), data under CC BY 4.0.
-Bundled font: Inter, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Its licence text is in `app/assets/OFL.txt`.
+- Font: Inter, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Its licence text is in `app/assets/OFL.txt`.
 
 ## License
 The code is MIT-licensed (`LICENSE`). The bundled Inter font keeps its own licence (`app/assets/OFL.txt`).
