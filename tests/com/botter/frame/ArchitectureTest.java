@@ -61,6 +61,23 @@ public class ArchitectureTest {
                 "use a fixed dp width (MAX_W) and set explicit widths from Paint.measureText in setChip()", found);
     }
 
+    // E: the caption chip is hidden with INVISIBLE, never GONE.
+    static void captionChipIsNeverGone() throws IOException {
+        Path f = SRC.resolve("PhotoCaption.java");
+        List<String> ls = lines(f);
+        List<String> found = new ArrayList<>();
+        boolean seen = false;
+        for (int i = 0; i < ls.size(); i++) {
+            if (!ls.get(i).contains("chip.setVisibility(")) continue;
+            seen = true;
+            if (ls.get(i).contains("GONE")) found.add(f + ":" + (i + 1) + ": " + ls.get(i).trim());
+        }
+        if (!seen) found.add(f + ": no 'chip.setVisibility(' found, the check cannot see the chip");
+        report("Caption chip is never GONE",
+                "on Android 6 the collapsed window is not repainted and the previous photo's caption stays on screen",
+                "hide the chip with View.INVISIBLE", found);
+    }
+
     // E: only ClockService is exported.
     static void onlyClockServiceIsExported() throws IOException {
         List<String> ls = lines(MANIFEST);
@@ -86,6 +103,7 @@ public class ArchitectureTest {
     public static void main(String[] args) throws IOException {
         captionLogicIsPure();
         captionWindowHasFixedWidth();
+        captionChipIsNeverGone();
         onlyClockServiceIsExported();
         if (failures > 0) System.exit(1);
         System.out.println("OK architecture checks");

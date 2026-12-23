@@ -1,6 +1,6 @@
 # Photo caption overlay
 
-A chip at the top right with the city and the date of the photo that is on screen. Two lines: pin + city (32 sp), then the date (27 sp, dimmer) under it. Kept modest: the photo is the protagonist, but it must be readable from across the room.
+A chip at the top right with the city and the date of the photo that is on screen. Two lines: pin + city (30 sp), then the date under it (30 sp, white at 95%; fully opaque when there is no city). Kept modest: the photo is the protagonist, but it must be readable from across the room.
 
 ## Where
 - `PhotoCaption.java`: the overlay, the log reader, EXIF, the city lookup and its cache, retries.
@@ -12,7 +12,7 @@ A chip at the top right with the city and the date of the photo that is on scree
 |---|---|
 | GPS and date | pin + city, date below: `Alcalá de los Gazules` / `7 may 2023` |
 | Date only | the date alone, one line, no pin |
-| Neither | no chip at all (view `GONE`, not an empty box) |
+| Neither | no chip at all (view `INVISIBLE`, not `GONE`: a collapsed `wrap_content` window is not repainted on Android 6 and the old caption stayed) |
 Date format is `D mon YYYY` with the month abbreviated in Spanish (it is what the family reads). Only the city is used: no museum or street names.
 
 ## How it works
@@ -32,7 +32,8 @@ Cities longer than the window end with an ellipsis. `Alcalá de los Gazules` fit
 ## Values
 | What | Value | Constant |
 |---|---|---|
-| Text | city 32 sp, date 27 sp, pin 34 dp | `CITY_SP`, `DATE_SP`, `PIN_DP` |
+| Text | city 30 sp, date 30 sp, pin 34 dp | `CITY_SP`, `DATE_SP`, `PIN_DP` |
+| Text color | city `0xFFFFFFFF`; date `0xF2FFFFFF` (95%) with a city, `0xFFFFFFFF` alone | in `build()` and where the date is set |
 | Padding | left 12, right 16, vertical 9 dp; gap 6 dp | `PAD_L`, `PAD_R`, `PAD_V`, `GAP` |
 | Chip | 30% black background `0x4D000000` (same as the other panels), corner radius 20 dp, pin color `#FF7043` drawn with `Path` | in `build()` |
 | Window | 16 dp margin, 520 dp wide | `MARGIN`, `MAX_W` |
@@ -42,13 +43,13 @@ Cities longer than the window end with an ellipsis. `Alcalá de los Gazules` fit
 Needs the two `pm grant` lines of `docs/operations.md`. After an uninstall they are lost and the chip silently never shows.
 
 ## Design history
-The first design was a bottom-left chip on one line (`Sevilla · 21 oct 2023`). The owner then moved it to the top right on two lines, and twice asked for smaller text (20 sp / 17 sp). On 2026-12-23 that was too small to read, so it went to 26 sp / 22 sp and then to 32 sp / 27 sp. The final sizes are the table above. Decision record: `docs/decisions/003-caption-top-right-two-lines.md`.
+The first design was a bottom-left chip on one line (`Sevilla · 21 oct 2023`). The owner then moved it to the top right on two lines, and twice asked for smaller text (20 sp / 17 sp). On 2026-12-23 that was too small to read, so it went to 26 sp / 22 sp and then to 32 sp / 27 sp. It then moved to 30 sp for both lines, with a brighter date (95% with a city, opaque alone; before, 85% and 95%). The final sizes are the table above. Decision record: `docs/decisions/003-caption-top-right-two-lines.md`.
 
 ## Open items
 | Item | State |
 |---|---|
 | Reboot test of the chip | Pending: do it with the procedure in `docs/operations.md` |
-| "No data = no chip" re-check after the layout rewrite | Visual check was inconclusive (the slideshow replaced the injected photo within seconds). Covered only by the logic tests |
+| "No data = no chip" re-check after the layout rewrite | Checked on the frame on 2026-12-23 with a simulated photo without EXIF: with `GONE` the old caption stayed, with `INVISIBLE` it cleared |
 | The chip keeps the last logged photo while the factory app shows the clock face | Accepted: the log has no "photo mode" signal |
 | Photos with a wrong date (for example the download date) | Not measured |
 | Minors from the review, not fixed | Logcat process race in `hide()`; the executor is never shut down; one worker serves both EXIF and network; no backoff on HTTP 429/5xx; the offline and TLS retry path was never exercised on the frame |

@@ -11,6 +11,7 @@ Facts that cost time. Each line says what happened and what to do.
 
 ## Android 6 layout
 - **`wrap_content` keeps the old text width.** Nested `wrap_content` views inside a `wrap_content` overlay window keep the width of the previous text when the text changes. Use a fixed-width window and explicit widths from `Paint.measureText`. This is enforced by an architecture test.
+- **A `GONE` chip stays painted.** In a `wrap_content` overlay window, `GONE` collapses the window and Android 6 does not repaint it, so the previous photo's caption stayed on screen. Hide the chip with `INVISIBLE`. This is enforced by an architecture test.
 - **Process-wide crashes.** The three overlays live in one process. An uncaught exception in any timer, `addView` or `onDraw` takes all three down. Our working hypothesis (from AOSP, not verified on the device): two crashes within about a minute make Android mark the process "bad" and refuse broadcasts to it. Wrap each risky path.
 
 ## Testing on the frame
@@ -24,5 +25,5 @@ Facts that cost time. Each line says what happened and what to do.
 - **Android SDK paths.** `scripts/build.sh` defaults to the Homebrew command-line-tools layout; set `ANDROID_SDK`, `BUILD_TOOLS`, `ANDROID_JAR` elsewhere.
 
 ## Working preferences (owner)
-- Overlay text is unobtrusive but must be readable from across the room: the owner first asked twice for smaller caption text, then found it too small and asked for larger (now 32/27 sp). Do not change the sizes without asking.
+- Overlay text is unobtrusive but must be readable from across the room: the owner first asked twice for smaller caption text, then found it too small and asked for larger (now 30/30 sp). Do not change the sizes without asking.
 - No settings screen and no touch configuration: constants in code.
