@@ -41,6 +41,12 @@ Rules for people and agents are in [`AGENTS.md`](AGENTS.md). Rules marked `E:` a
 - The photo caption sends the photo's coordinates, rounded to two decimals, to OpenStreetMap Nominatim (one request per place, cached on the frame).
 - The weather overlay sends a fixed town location to Open-Meteo.
 - Nothing else leaves the frame. No analytics, no accounts, no keys.
+- To know which photo is on screen, the app reads the factory slideshow app's lines in the system log (`READ_LOGS`, granted once with adb). It reads only that app's tag and stores nothing from the log.
+
+## Security notes
+- `ClockService` is `exported=true` on purpose, so `adb shell am startservice` can start it. Another app on the frame can only start it again, which is harmless. `BootReceiver` and `KeepAlive` are not exported (enforced by `ArchitectureTest`).
+- The app asks for `SYSTEM_ALERT_WINDOW`, `INTERNET`, `READ_LOGS`, `READ_EXTERNAL_STORAGE` and `RECEIVE_BOOT_COMPLETED`. Read `docs/operations.md` before installing; it also has the undo for each grant.
+- Forks: change the `UA` constant in `PhotoCaption.java` to identify your own app (Nominatim usage policy asks for it), and use your own build location.
 
 ## Credits
 Bundled font: Inter, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Its licence text is in `app/assets/OFL.txt`.
