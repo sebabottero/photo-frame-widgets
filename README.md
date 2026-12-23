@@ -26,8 +26,8 @@ Facts about the device and its quirks: [`docs/frame.md`](docs/frame.md) and [`do
 
   | Overlay | On other Android 6+ frames or tablets | Why |
   |---|---|---|
-  | Clock | Should work | Plain overlay window, nothing device-specific |
-  | Weather | Should work | Only needs the network and your `FRAME_LAT`/`FRAME_LON` |
+  | Clock | Should work | Plain overlay window; needs the overlay permission (`SYSTEM_ALERT_WINDOW`) granted on the device |
+  | Weather | Should work | Needs the network, the same overlay permission, and your `FRAME_LAT`/`FRAME_LON` |
   | Photo caption | Zeasn only | Detects the photo change from the factory app's log line (`frame-aml`), which also gives it the photo path. Another frame needs its own photo-change signal |
 
   Sizes are tuned for 800x1280 at 160 dpi; other screens may need the constants adjusted. Reports and patches for other frames are welcome.
