@@ -1,6 +1,6 @@
 # Photo caption overlay
 
-A small chip at the top right with the city and the date of the photo that is on screen. Two lines: pin + city (32 sp), then the date (27 sp, dimmer) under it. Kept modest: the photo is the protagonist, but it must be readable from across the room.
+A chip at the top right with the city and the date of the photo that is on screen. Two lines: pin + city (32 sp), then the date (27 sp, dimmer) under it. Kept modest: the photo is the protagonist, but it must be readable from across the room.
 
 ## Where
 - `PhotoCaption.java`: the overlay, the log reader, EXIF, the city lookup and its cache, retries.

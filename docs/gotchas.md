@@ -24,5 +24,5 @@ Facts that cost time. Each line says what happened and what to do.
 - **Android SDK paths.** `scripts/build.sh` defaults to the Homebrew command-line-tools layout; set `ANDROID_SDK`, `BUILD_TOOLS`, `ANDROID_JAR` elsewhere.
 
 ## Working preferences (owner)
-- Overlay text must be small and unobtrusive: the photo is the protagonist. Twice the owner asked for smaller text on the caption.
+- Overlay text is unobtrusive but must be readable from across the room: the owner first asked twice for smaller caption text, then found it too small and asked for larger (now 32/27 sp). Do not change the sizes without asking.
 - No settings screen and no touch configuration: constants in code.
