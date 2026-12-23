@@ -40,7 +40,7 @@ public class PhotoCaption {
     // Tune here (dp == px at 160 dpi).
     // Top right, between the weather panel (ends at x~205) and the right margin: ~520 dp max, longer cities get "...".
     static final int MARGIN = 16, MAX_W = 520;
-    static final int CITY_SP = 20, DATE_SP = 17, PIN_DP = 22, GAP = 6, PAD_L = 12, PAD_R = 16, PAD_V = 9;
+    static final int CITY_SP = 32, DATE_SP = 27, PIN_DP = 34, GAP = 6, PAD_L = 12, PAD_R = 16, PAD_V = 9;
     static final long DEBOUNCE_MS = 300, RETRY_MS = 30 * 1000L, MIN_GAP_MS = 1100; // Nominatim: max 1 request/s
     // Forks: change this to identify your own app (Nominatim usage policy asks for a User-Agent that names the app).
     static final String UA = "photo-frame-widgets/1.0";

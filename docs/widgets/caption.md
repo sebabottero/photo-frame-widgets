@@ -1,6 +1,6 @@
 # Photo caption overlay
 
-A small chip at the top right with the city and the date of the photo that is on screen. Two lines: pin + city (20 sp), then the date (17 sp, dimmer) under it. Small on purpose: the photo is the protagonist.
+A chip at the top right with the city and the date of the photo that is on screen. Two lines: pin + city (32 sp), then the date (27 sp, dimmer) under it. Kept modest: the photo is the protagonist, but it must be readable from across the room.
 
 ## Where
 - `PhotoCaption.java`: the overlay, the log reader, EXIF, the city lookup and its cache, retries.
@@ -32,7 +32,7 @@ Cities longer than the window end with an ellipsis. `Alcalá de los Gazules` fit
 ## Values
 | What | Value | Constant |
 |---|---|---|
-| Text | city 20 sp, date 17 sp, pin 22 dp | `CITY_SP`, `DATE_SP`, `PIN_DP` |
+| Text | city 32 sp, date 27 sp, pin 34 dp | `CITY_SP`, `DATE_SP`, `PIN_DP` |
 | Padding | left 12, right 16, vertical 9 dp; gap 6 dp | `PAD_L`, `PAD_R`, `PAD_V`, `GAP` |
 | Chip | 30% black background `0x4D000000` (same as the other panels), corner radius 20 dp, pin color `#FF7043` drawn with `Path` | in `build()` |
 | Window | 16 dp margin, 520 dp wide | `MARGIN`, `MAX_W` |
@@ -42,7 +42,7 @@ Cities longer than the window end with an ellipsis. `Alcalá de los Gazules` fit
 Needs the two `pm grant` lines of `docs/operations.md`. After an uninstall they are lost and the chip silently never shows.
 
 ## Design history
-The first design was a bottom-left chip on one line (`Sevilla · 21 oct 2023`). The owner then moved it to the top right on two lines, and twice asked for smaller text. The final sizes are the table above. Decision record: `docs/decisions/003-caption-top-right-two-lines.md`.
+The first design was a bottom-left chip on one line (`Sevilla · 21 oct 2023`). The owner then moved it to the top right on two lines, and twice asked for smaller text (20 sp / 17 sp). On 2026-12-23 that was too small to read, so it went to 26 sp / 22 sp and then to 32 sp / 27 sp. The final sizes are the table above. Decision record: `docs/decisions/003-caption-top-right-two-lines.md`.
 
 ## Open items
 | Item | State |
