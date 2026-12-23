@@ -1,0 +1,43 @@
+# photo-frame-widgets
+
+An Android app for a Whale/Zeasn **EPT-105** digital photo frame (Android 6.0.1, 800x1280 portrait). It draws three small overlays on top of the frame's own photo slideshow, without touching the factory app:
+
+| Overlay | Where | Shows |
+|---|---|---|
+| Clock | bottom right | Big `HH:mm`, high contrast (`docs/widgets/clock.md`) |
+| Weather | top left | Drawn icon, temperature, and a one-line warning for rain or cold (`docs/widgets/weather.md`) |
+| Photo caption | top right | City and date of the photo on screen, read from its EXIF data (`docs/widgets/caption.md`) |
+
+Everything starts by itself after a reboot. There is no settings screen: tuning knobs are constants in the code.
+
+## Quick start
+```sh
+scripts/verify.sh        # tests + architecture rules + APK build -> build/photo-frame-widgets.apk
+```
+Installing on the frame, the two one-time permission grants, and how to undo each change: [`docs/operations.md`](docs/operations.md).
+Facts about the device and its quirks: [`docs/frame.md`](docs/frame.md) and [`docs/gotchas.md`](docs/gotchas.md).
+
+## Requirements
+- JDK 17, Android SDK build-tools 34 and platform 35 (`scripts/build.sh` documents the env vars). No Gradle.
+- `adb` over the network to the frame. The frame's IP changes at every reboot.
+- Python 3 only for `tools/exifscan.py` and for the zip step of the build.
+
+## Layout
+```
+app/        manifest, Java sources (com.botter.frame), the Inter font
+scripts/    build.sh, test.sh, verify.sh
+tests/      plain-JVM logic tests and architecture rules
+tools/      helper scripts outside the app
+docs/       device, operations, one page per widget, gotchas, decisions, roadmap
+```
+
+## Working on it
+Rules for people and agents are in [`AGENTS.md`](AGENTS.md). Rules marked `E:` are enforced by `tests/com/botter/frame/ArchitectureTest.java` and by CI.
+
+## Privacy
+- The photo caption sends the photo's coordinates, rounded to two decimals, to OpenStreetMap Nominatim (one request per place, cached on the frame).
+- The weather overlay sends a fixed town location to Open-Meteo.
+- Nothing else leaves the frame. No analytics, no accounts, no keys.
+
+## Credits
+Bundled font: Inter, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Its licence text is not bundled yet: add it next to `app/assets/inter.ttf` when convenient.
