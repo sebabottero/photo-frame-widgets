@@ -28,7 +28,7 @@ public class WeatherOverlay {
     // Tune here (dp == px at 160 dpi).
     // The location is not in the source: scripts/build.sh generates Location (FRAME_LAT / FRAME_LON) at build time.
     static final double LAT = Location.LAT, LON = Location.LON;
-    static final int TEMP_SP = 60, WARN_SP = 24, ICON_DP = 64, MARGIN = 16;
+    static final int TEMP_SP = 69, WARN_SP = 28, ICON_DP = 74, MARGIN = 16;
     static final int RAIN_PROB = 50;      // % that counts as "rain"
     static final int COLD_MAX = 5;        // night minimum (deg C) that triggers the cold warning
     static final long STALE_MS = 90 * 60 * 1000L; // hide the box if the data is older than this

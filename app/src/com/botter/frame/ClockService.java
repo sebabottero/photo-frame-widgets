@@ -16,7 +16,7 @@ import android.widget.TextClock;
 // shortcut: always visible (also over Settings); upgrade = show only while com.zeasn.frame is foreground.
 public class ClockService extends Service {
     // Tune here. Sizes are dp (the frame runs at 160 dpi, so dp == px).
-    static final int TIME_SP = 145;
+    static final int TIME_SP = 167;
     static final int MARGIN = 16;
 
     private View view;
