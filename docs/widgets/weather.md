@@ -17,7 +17,7 @@ A small panel at the top left: a drawn icon, the current temperature, and, only 
 | What | Value | Constant |
 |---|---|---|
 | Location | Build variables `FRAME_LAT`, `FRAME_LON` (env, or `location.local.env`, gitignored). Not in the repo | `Location.LAT`, `Location.LON` (generated) |
-| Sizes | temperature 60 sp, warning 24 sp, icon 64 dp, margin 16 dp | `TEMP_SP`, `WARN_SP`, `ICON_DP`, `MARGIN` |
+| Sizes | temperature 69 sp, warning 28 sp, icon 74 dp, margin 16 dp | `TEMP_SP`, `WARN_SP`, `ICON_DP`, `MARGIN` |
 | Refresh | every 30 min; retry every 5 min after a failure | `REFRESH_MS`, `RETRY_MS` |
 | Stale data | hidden when older than 90 min | `STALE_MS` |
 | Timer | one 30 s `tick()` on `elapsedRealtime`; kills a fetch hung longer than 40 s | `TICK_MS`, `FETCH_DEADLINE_MS` |

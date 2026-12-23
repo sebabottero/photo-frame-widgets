@@ -8,7 +8,7 @@ A big, high-contrast `HH:mm` at the bottom right of the photo slideshow. Time on
 ## Values
 | What | Value | Constant |
 |---|---|---|
-| Time size | 145 sp | `ClockService.TIME_SP` |
+| Time size | 167 sp | `ClockService.TIME_SP` |
 | Margin to screen edge | 16 dp | `ClockService.MARGIN` |
 | Background | none; halo behind the digits | `Halo.java` |
 | Panel padding | 12 dp horizontal, 6 dp vertical | in `add()` |
@@ -23,4 +23,4 @@ All three overlays share the halo (`Halo.java`) so they look like one family.
 - Survives a reboot: `BootReceiver` (BOOT_COMPLETED, TIME_SET, CONNECTIVITY_CHANGE, USER_PRESENT) and the `KeepAlive` notification listener both start it. Verified twice on the frame.
 
 ## Known cosmetic items
-- About 30 px of empty space above the digits (Inter's line height). A negative top margin on the time would remove it; not requested yet.
+- About 40 px of empty space above the digits (Inter's line height). A negative top margin on the time would remove it; not requested yet.
