@@ -22,13 +22,10 @@ public class WeatherIcon extends View {
     public WeatherIcon(Context c) {
         super(c);
         setLayerType(LAYER_TYPE_SOFTWARE, null); // needed for shadow on canvas drawing
-        float d = c.getResources().getDisplayMetrics().density;
         fill.setColor(Color.WHITE);
-        fill.setShadowLayer(4 * d, 0, 2 * d, Color.BLACK);
         line.setColor(Color.WHITE);
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeCap(Paint.Cap.ROUND);
-        line.setShadowLayer(4 * d, 0, 2 * d, Color.BLACK);
     }
 
     public void set(int kind, boolean night) {
@@ -51,7 +48,12 @@ public class WeatherIcon extends View {
     @Override
     protected void onDraw(Canvas cv) {
         try {
-            draw2(cv);
+            float d = getResources().getDisplayMetrics().density;
+            for (int i = 0; i < Halo.PASSES; i++) { // same halo as the text
+                Halo.apply(fill, i, d);
+                Halo.apply(line, i, d);
+                draw2(cv);
+            }
         } catch (Throwable ignored) { // an icon bug must not take the clock down (same process)
         }
     }

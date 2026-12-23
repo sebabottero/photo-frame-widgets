@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.IBinder;
 import android.view.Gravity;
 import android.view.View;
@@ -64,7 +63,7 @@ public class ClockService extends Service {
     private void add() {
         float d = getResources().getDisplayMetrics().density;
 
-        TextClock time = new TextClock(this);
+        TextClock time = new Halo.Clock(this);
         time.setFormat24Hour("HH:mm");
         time.setFormat12Hour("HH:mm");
         time.setTextSize(TIME_SP);
@@ -72,17 +71,13 @@ public class ClockService extends Service {
         time.getPaint().setFakeBoldText(true); // Inter ships as regular weight; fake bold for contrast
         time.setTextColor(Color.WHITE);
         time.setIncludeFontPadding(false);
-        time.setShadowLayer(8 * d, 0, 2 * d, Color.BLACK);
         time.setGravity(Gravity.CENTER);
 
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
         box.setPadding((int) (12 * d), (int) (6 * d), (int) (12 * d), (int) (6 * d));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0x4D000000); // ~30% black, only for contrast (original clock is off in the frame settings)
-        bg.setCornerRadius(36 * d);
-        box.setBackground(bg);
+        box.setClipChildren(false); // no box behind: the halo may reach past the digits
         box.addView(time);
 
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(

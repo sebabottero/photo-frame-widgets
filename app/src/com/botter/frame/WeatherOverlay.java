@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -22,7 +21,7 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-// Overlay: small weather box, top left. Same font and background as the clock.
+// Overlay: small weather box, top left. Same font and halo as the clock.
 // Shows icon + current temperature, plus one warning line (rain soon / cold night) when there is one.
 // Every failure is swallowed: the weather must never take the clock down.
 public class WeatherOverlay {
@@ -86,6 +85,7 @@ public class WeatherOverlay {
         temp = text(TEMP_SP, inter, d);
         temp.setPadding((int) (6 * d), 0, 0, 0);
         warn = text(WARN_SP, inter, d);
+        warn.getPaint().setFakeBoldText(false);
         warn.setVisibility(View.GONE);
 
         LinearLayout row = new LinearLayout(ctx);
@@ -99,10 +99,8 @@ public class WeatherOverlay {
         box.setGravity(Gravity.CENTER_HORIZONTAL);
         int p = (int) (10 * d);
         box.setPadding(p + (int) (4 * d), p, p + (int) (8 * d), p);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0x4D000000); // same as the clock
-        bg.setCornerRadius(36 * d);
-        box.setBackground(bg);
+        box.setClipChildren(false); // no box behind: the halo may reach past each line
+        row.setClipChildren(false);
         box.addView(row);
         box.addView(warn);
         box.setVisibility(View.GONE); // until the first data arrives
@@ -124,13 +122,12 @@ public class WeatherOverlay {
     }
 
     private TextView text(int sp, Typeface f, float d) {
-        TextView t = new TextView(ctx);
+        TextView t = new Halo.Text(ctx);
         t.setTextSize(sp);
         t.setTypeface(f);
         t.getPaint().setFakeBoldText(true);
         t.setTextColor(Color.WHITE);
         t.setIncludeFontPadding(false);
-        t.setShadowLayer(8 * d, 0, 2 * d, Color.BLACK);
         t.setGravity(Gravity.CENTER);
         return t;
     }
@@ -210,7 +207,7 @@ public class WeatherOverlay {
             for (int i = 0; i < prob.length(); i++) {
                 if (!prob.isNull(i) && prob.getInt(i) >= RAIN_PROB) {
                     int hour = Integer.parseInt(times.getString(i).substring(11, 13));
-                    warning = "Lluvia " + hour + "h";
+                    warning = "Lluvia a " + (hour == 1 ? "la " : "las ") + hour;
                     break;
                 }
             }

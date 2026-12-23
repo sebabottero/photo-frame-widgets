@@ -10,11 +10,11 @@ A big, high-contrast `HH:mm` at the bottom right of the photo slideshow. Time on
 |---|---|---|
 | Time size | 145 sp | `ClockService.TIME_SP` |
 | Margin to screen edge | 16 dp | `ClockService.MARGIN` |
-| Panel background | 30% black `0x4D000000`, corner radius 36 dp | in `add()` |
+| Background | none; halo behind the digits | `Halo.java` |
 | Panel padding | 12 dp horizontal, 6 dp vertical | in `add()` |
-| Font | Inter bold (bundled `app/assets/inter.ttf`, bold is synthesized), 8 dp soft shadow | in `add()` |
+| Font | Inter bold (bundled `app/assets/inter.ttf`, bold is synthesized) | in `add()` |
 
-The weather panel shares the background and shadow so the overlays look like one family.
+All three overlays share the halo (`Halo.java`) so they look like one family.
 
 ## How it behaves
 - `addView` is wrapped in try/catch and retried 12 times, every 5 s. `view` is set only after `addView` succeeded, so a later start can retry. Reason: at boot the overlay permission may not be applied yet, and an uncaught `BadTokenException` would kill the process (clock and weather together).
@@ -24,4 +24,3 @@ The weather panel shares the background and shadow so the overlays look like one
 
 ## Known cosmetic items
 - About 30 px of empty space above the digits (Inter's line height). A negative top margin on the time would remove it; not requested yet.
-- With the date gone the panel is small, and on dark photos the 30% background is barely visible. The owner has not complained.

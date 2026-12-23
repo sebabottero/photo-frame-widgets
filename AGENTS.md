@@ -9,7 +9,7 @@ Three always-on overlays (clock, weather, photo caption) in one Android 6 app, d
 - Device work (`adb install`, screenshots, grants) is in `docs/operations.md`. adb needs to run outside the agent sandbox, and the frame IP changes at every reboot: ask the user for it.
 
 ## Layout
-- `app/src/com/botter/frame/`: `ClockService` (starts everything), `WeatherOverlay` + `WeatherIcon`, `PhotoCaption` + `CaptionLogic` (pure), `BootReceiver`, `KeepAlive`.
+- `app/src/com/botter/frame/`: `ClockService` (starts everything), `WeatherOverlay` + `WeatherIcon`, `PhotoCaption` + `CaptionLogic` (pure), `BootReceiver`, `KeepAlive`, `Halo` (the text shadow they share).
 - `tests/`: plain-JVM `CaptionLogicTest` and `ArchitectureTest` (no framework).
 - `docs/`: `frame.md` (the device), `operations.md` (ship, grants, undo), `widgets/` (one page per overlay), `gotchas.md`, `decisions/`, `roadmap-telegram.md`.
 - `tools/`: helper scripts that are not part of the app (`exifscan.py`).

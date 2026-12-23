@@ -20,6 +20,10 @@ public class CaptionLogic {
     private static final Pattern LOG = Pattern.compile(
             "showPaletteColor start\\. res=fileId=([0-9a-fA-F-]+), path=(\\S+), isVideo=(true|false)");
     private static final String[] MONTHS = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
+    private static final String[] MONTH_NAMES = {"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+            "agosto", "septiembre", "octubre", "noviembre", "diciembre"};
+    // shortcut: a fixed floor for "the clock is set"; raise it if a frame ever boots with a later date.
+    private static final int MIN_CLOCK_YEAR = 2026;
 
     public static Photo parseLog(String line) {
         if (line == null) return null;
@@ -30,13 +34,35 @@ public class CaptionLogic {
 
     // EXIF "2023:10:21 16:39:40" -> "21 oct 2023". Null when missing or not a real date.
     public static String formatDate(String exif) {
+        int[] p = parseDate(exif);
+        return p == null ? null : p[2] + " " + MONTHS[p[1] - 1] + " " + p[0];
+    }
+
+    // How long ago the photo was taken, seen from today (year, month 1-12, day): "Hace 3 años · mayo",
+    // "Hoy hace 1 año", "En agosto", "Hoy". Falls back to the plain date when today cannot be trusted
+    // (the frame boots in 2023 until NTP answers) or the photo is dated in the future. Null when no date.
+    public static String whenText(String exif, int year, int month, int day) {
+        int[] p = parseDate(exif);
+        if (p == null) return null;
+        int now = year * 10000 + month * 100 + day;
+        if (year < MIN_CLOCK_YEAR || p[0] * 10000 + p[1] * 100 + p[2] > now) return formatDate(exif);
+        boolean sameDay = p[1] == month && p[2] == day;
+        int years = year - p[0]; // calendar years, so "Hace 3 años · mayo" always means that May
+        String name = MONTH_NAMES[p[1] - 1];
+        if (years == 0) return sameDay ? "Hoy" : "En " + name;
+        String ago = years == 1 ? "1 año" : years + " años";
+        return sameDay ? "Hoy hace " + ago : "Hace " + ago + " · " + name;
+    }
+
+    // {year, month, day}, or null when missing or not a real date.
+    private static int[] parseDate(String exif) {
         if (exif == null || exif.length() < 10) return null;
         try {
             int y = Integer.parseInt(exif.substring(0, 4));
             int mo = Integer.parseInt(exif.substring(5, 7));
             int d = Integer.parseInt(exif.substring(8, 10));
             if (y < 1900 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
-            return d + " " + MONTHS[mo - 1] + " " + y;
+            return new int[]{y, mo, d};
         } catch (NumberFormatException e) {
             return null;
         }
