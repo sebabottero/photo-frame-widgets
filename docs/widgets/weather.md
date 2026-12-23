@@ -38,5 +38,5 @@ An independent review found the unguarded `addView`, the stale check living only
 | Warning cosmetics (`Lluvia a las 16` for an hour already begun, `a las 0` at midnight) | Not fixed, low |
 | Refresh on TIME_SET and connectivity | Not done; the 30 s tick already retries until the first success |
 | Trust store | Android 6 lacks the ISRG Root X1; works today. If Open-Meteo changes CA the fetch fails silently and the box hides after 90 min |
-| Halo on the storm, fog and sun icons | Their layer is only as big as the icon, so the outer glow may be cut; not seen on the frame yet |
+| Halo on the pin and on the storm, fog and sun icons | Their layer is only as big as the icon, so the outer glow may be cut; not seen on the frame yet |
 | `a la 1` / `a las N`, and drawing errors in `Halo` | No test for the wording; errors are swallowed without a log |

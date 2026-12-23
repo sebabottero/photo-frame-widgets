@@ -56,4 +56,4 @@ The first design was a bottom-left chip on one line (`Sevilla · 21 oct 2023`). 
 | Width fitting lives in an Android class | Moving the fit decision into `CaptionLogic` with an injected measure function would make it testable |
 | `captionWindowHasFixedWidth` is a line scan | It reads only the line after `new WindowManager.LayoutParams(`: a one-line constructor gives a false fail, and a width held in a constant set to `WRAP_CONTENT` gives a false pass. Tighten it if the code is reshaped |
 | Halo and relative date on the frame | Checked on 2026-12-23: city + date, date only, long city, photo change. `Hoy hace 1 año` and `En agosto` are covered by tests only |
-| One simulated photo showed no text | Seen once on 2026-12-23 right after install; the same photo showed correctly on retry and it was not reproduced |
+| A simulated photo can seem to show no text | The factory changes photo about every 20 s: a real line right after the injected one wins, and an undated photo shows nothing. Confirmed in the log on 2026-12-23 |
