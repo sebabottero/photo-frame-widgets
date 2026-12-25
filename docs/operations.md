@@ -1,6 +1,6 @@
 # Operations: build, install, test on the frame, undo
 
-`ADB` below is the adb binary (on the author's Mac: `/opt/homebrew/share/android-commandlinetools/platform-tools/adb`). `<IP>` is the frame's current IP: it changes at every reboot, so ask the owner. Package: `com.botter.frame`.
+`ADB` below is the adb binary (on the author's Mac: `/opt/homebrew/share/android-commandlinetools/platform-tools/adb`). `<IP>` is the frame's current IP: it changes at every reboot, so try the last known address, then the next few after it, then ask the owner (if none is known, ask). Package: `com.botter.frame`.
 
 ## Ship a change
 1. Edit the code (most tuning is a constant, see each page in `docs/widgets/`).
@@ -37,7 +37,7 @@ ADB -s <IP>:5555 shell "log -t frame-aml 'showPaletteColor start. res=fileId=<uu
 Take the screenshot 1.5 to 3 s later. The factory slideshow changes the photo on its own every few seconds to ~20 s, which can hide the injected one: repeat if the chip belongs to another photo. `tools/exifscan.py <folder>` lists which pulled photos carry a date or GPS, so you can pick one per case (GPS + date, date only, none).
 
 ## Reboot test (the criterion that matters most)
-1. Ask the owner to reboot the frame and give the new IP.
+1. Ask the owner to reboot the frame. For the new IP, try the last known address, then the next few after it, then ask the owner (if none is known, ask).
 2. Without touching anything, wait about 1 minute, then take a screenshot.
 3. Expected: clock bottom right, weather just left of it and centred on its digits (within a minute of the date fix), caption top right on the next photo.
 4. If something is missing: `ADB logcat -d | grep -i -E "frame|AndroidRuntime"`, `ADB shell dumpsys package com.botter.frame | grep stopped`, `ADB shell appops get com.botter.frame SYSTEM_ALERT_WINDOW`. A nudge: `am startservice` (step 4 above).

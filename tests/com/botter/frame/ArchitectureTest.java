@@ -8,8 +8,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-// File-scan guardrails (plain JVM, no framework). Each check enforces one "E:" rule of AGENTS.md
-// (the weather window check is not listed there yet).
+// File-scan guardrails (plain JVM, no framework). Each check enforces one "E:" rule of AGENTS.md.
 // Run from the repo root (scripts/test.sh does). Exit 1 and name the rule, the reason and file:line on a violation.
 public class ArchitectureTest {
     static final Path SRC = Paths.get("app/src/com/botter/frame");

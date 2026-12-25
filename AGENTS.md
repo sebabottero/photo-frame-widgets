@@ -6,11 +6,11 @@ Three always-on overlays (clock, weather, photo caption) in one Android 6 app, d
 - Done = this is green: `scripts/verify.sh` (architecture rules, logic tests, then the real APK build).
 - `scripts/test.sh`: JDK only, no Android SDK. This is what CI runs.
 - `scripts/build.sh`: needs JDK 17 and Android build-tools 34 + platform 35 (override with `ANDROID_SDK`, `BUILD_TOOLS`, `ANDROID_JAR`). Writes `build/photo-frame-widgets.apk`.
-- Device work (`adb install`, screenshots, grants) is in `docs/operations.md`. adb needs to run outside the agent sandbox, and the frame IP changes at every reboot: ask the user for it.
+- Device work (`adb install`, screenshots, grants) is in `docs/operations.md`. adb needs to run outside the agent sandbox, and the frame IP changes at every reboot: try the last known address, then the next few after it, then ask the owner (if none is known, ask).
 
 ## Layout
-- `app/src/com/botter/frame/`: `ClockService` (starts everything), `WeatherOverlay` + `WeatherIcon`, `PhotoCaption` + `CaptionLogic` (pure), `BootReceiver`, `KeepAlive`, `Halo` (the text shadow they share).
-- `tests/`: plain-JVM `CaptionLogicTest` and `ArchitectureTest` (no framework).
+- `app/src/com/botter/frame/`: `ClockService` (starts everything), `WeatherOverlay` + `WeatherIcon`, `PhotoCaption` + `CaptionLogic` (pure), `Placement` (pure, puts the weather next to the clock), `BootReceiver`, `KeepAlive`, `Halo` (the text shadow they share).
+- `tests/`: plain-JVM `CaptionLogicTest`, `PlacementTest` and `ArchitectureTest` (no framework).
 - `docs/`: `frame.md` (the device), `operations.md` (ship, grants, undo), `widgets/` (one page per overlay), `gotchas.md`, `decisions/`, `roadmap-telegram.md`.
 - `tools/`: helper scripts that are not part of the app (`exifscan.py`).
 
@@ -18,6 +18,7 @@ Three always-on overlays (clock, weather, photo caption) in one Android 6 app, d
 Every rule is either `E:` (a test fails CI when it breaks) or ends with `(until YYYY-MM-DD)`: by that date, test it or delete it.
 - E: `CaptionLogic` imports nothing from `android.*`. Why: it is tested on the JVM with no device. Test: `ArchitectureTest.captionLogicIsPure`.
 - E: the caption window has a fixed width, never `WRAP_CONTENT`. Why: on Android 6 it keeps the previous photo's width and cuts the city. Test: `ArchitectureTest.captionWindowHasFixedWidth`.
+- E: the weather window has a fixed width, never `WRAP_CONTENT`. Why: on Android 6 it keeps the previous text's width and breaks its place next to the clock. Test: `ArchitectureTest.weatherWindowHasFixedWidth`.
 - E: the caption chip is hidden with `INVISIBLE`, never `GONE`. Why: on Android 6 the collapsed window is not repainted and the old caption stays. Test: `ArchitectureTest.captionChipIsNeverGone`.
 - E: `BootReceiver` and `KeepAlive` are `exported=false`. Why: other apps on the frame could start or stop the overlays. Test: `ArchitectureTest.onlyClockServiceIsExported`.
 - Every `WindowManager.addView` is wrapped in try/catch with a retry. Why: at boot the window may not be ready and an uncaught exception kills the clock and weather too. (until 2027-03-31)
