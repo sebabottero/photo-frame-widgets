@@ -5,7 +5,7 @@ An Android app that draws three small overlays on top of a digital photo frame's
 | Overlay | Where | Shows |
 |---|---|---|
 | Clock | bottom right | Big `HH:mm`, high contrast (`docs/widgets/clock.md`) |
-| Weather | top left | Drawn icon, temperature, and a one-line warning for rain or cold (`docs/widgets/weather.md`) |
+| Weather | bottom, left of the clock | Drawn icon, temperature, and a one-line warning for rain or cold (`docs/widgets/weather.md`) |
 | Photo caption | top right | City and date of the photo on screen, read from its EXIF data (`docs/widgets/caption.md`) |
 
 Everything starts by itself after a reboot. There is no settings screen: tuning knobs are constants in the code.

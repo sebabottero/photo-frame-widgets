@@ -39,7 +39,7 @@ Take the screenshot 1.5 to 3 s later. The factory slideshow changes the photo on
 ## Reboot test (the criterion that matters most)
 1. Ask the owner to reboot the frame and give the new IP.
 2. Without touching anything, wait about 1 minute, then take a screenshot.
-3. Expected: clock bottom right, weather top left (within a minute of the date fix), caption top right on the next photo.
+3. Expected: clock bottom right, weather just left of it and centred on its digits (within a minute of the date fix), caption top right on the next photo.
 4. If something is missing: `ADB logcat -d | grep -i -E "frame|AndroidRuntime"`, `ADB shell dumpsys package com.botter.frame | grep stopped`, `ADB shell appops get com.botter.frame SYSTEM_ALERT_WINDOW`. A nudge: `am startservice` (step 4 above).
 
 ## Environment notes

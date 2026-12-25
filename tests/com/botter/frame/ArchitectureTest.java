@@ -8,7 +8,8 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-// File-scan guardrails (plain JVM, no framework). Each check enforces one "E:" rule of AGENTS.md.
+// File-scan guardrails (plain JVM, no framework). Each check enforces one "E:" rule of AGENTS.md
+// (the weather window check is not listed there yet).
 // Run from the repo root (scripts/test.sh does). Exit 1 and name the rule, the reason and file:line on a violation.
 public class ArchitectureTest {
     static final Path SRC = Paths.get("app/src/com/botter/frame");
@@ -45,7 +46,19 @@ public class ArchitectureTest {
 
     // E: the caption window has a fixed width.
     static void captionWindowHasFixedWidth() throws IOException {
-        Path f = SRC.resolve("PhotoCaption.java");
+        windowHasFixedWidth("PhotoCaption.java", "Caption",
+                "on Android 6 a wrap_content window keeps the previous photo's text width and cuts the city",
+                "use a fixed dp width (MAX_W) and set explicit widths from Paint.measureText in setChip()");
+    }
+
+    static void weatherWindowHasFixedWidth() throws IOException {
+        windowHasFixedWidth("WeatherOverlay.java", "Weather",
+                "on Android 6 a wrap_content window keeps the previous text width, and it would break the place next to the clock",
+                "use a fixed dp width (WIN_W) and set explicit widths from Paint.measureText in apply()");
+    }
+
+    static void windowHasFixedWidth(String file, String overlay, String why, String fix) throws IOException {
+        Path f = SRC.resolve(file);
         List<String> ls = lines(f);
         List<String> found = new ArrayList<>();
         boolean seen = false;
@@ -56,9 +69,7 @@ public class ArchitectureTest {
             if (width.contains("WRAP_CONTENT") || width.trim().startsWith("-2")) found.add(f + ":" + (i + 2) + ": " + width.trim());
         }
         if (!seen) found.add(f + ": no 'new WindowManager.LayoutParams(' found, the check cannot see the window");
-        report("Caption overlay window has a fixed width (not WRAP_CONTENT)",
-                "on Android 6 a wrap_content window keeps the previous photo's text width and cuts the city",
-                "use a fixed dp width (MAX_W) and set explicit widths from Paint.measureText in setChip()", found);
+        report(overlay + " overlay window has a fixed width (not WRAP_CONTENT)", why, fix, found);
     }
 
     // E: the caption chip is hidden with INVISIBLE, never GONE.
@@ -103,6 +114,7 @@ public class ArchitectureTest {
     public static void main(String[] args) throws IOException {
         captionLogicIsPure();
         captionWindowHasFixedWidth();
+        weatherWindowHasFixedWidth();
         captionChipIsNeverGone();
         onlyClockServiceIsExported();
         if (failures > 0) System.exit(1);

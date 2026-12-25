@@ -4,7 +4,7 @@ Facts that cost time. Each line says what happened and what to do.
 
 ## The frame
 - **Wrong date at boot.** The EPT-105 boots with the date 2023-02-03, so TLS fails ("certificate not valid until") until the clock jumps. Do not read it as a network failure: retry every ~30 s until the first success. The weather and the caption both do.
-- **The IP changes at every reboot.** Always ask for the current one; port 5555.
+- **The IP changes at every reboot.** It has been seen going up by one each time: if the last known address does not answer, try the next few before asking; port 5555.
 - **Permissions are lost on uninstall.** After `adb uninstall`, re-run the one-time setup in `operations.md`. Without `READ_LOGS` and `READ_EXTERNAL_STORAGE` the caption fails silently.
 - **targetSdk is 23.** On Android 6 that makes `READ_EXTERNAL_STORAGE` a runtime permission: installing does not grant it, `pm grant` does.
 - **No zipalign.** It failed on the archive the build produces; the APK installs fine without it.

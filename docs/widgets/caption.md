@@ -27,7 +27,7 @@ On Android 6 the nested `wrap_content` views of a `wrap_content` overlay window 
 - The overlay window is a fixed 520 dp wide, transparent and not touchable (`MAX_W`). The chip grows inside it.
 - `setChip()` gives explicit widths, computed with `Paint.measureText`, to the city, the date, the first row and the chip.
 - Never go back to `wrap_content` for these widths.
-Cities longer than the window end with an ellipsis. `Alcalá de los Gazules` fits whole. The chip is top right and the weather panel is top left, so they do not collide at the current sizes.
+Cities longer than the window end with an ellipsis. `Alcalá de los Gazules` fits whole. The chip is top right and the clock and weather are at the bottom, so they do not collide.
 
 ## Values
 | What | Value | Constant |

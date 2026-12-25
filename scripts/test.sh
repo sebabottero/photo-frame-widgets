@@ -13,3 +13,5 @@ rm -rf "$OUT"; mkdir -p "$OUT"
 # Only the pure-Java classes are compiled here; anything importing android.* is covered by ArchitectureTest.
 "$JAVAC" -d "$OUT" app/src/com/botter/frame/CaptionLogic.java tests/com/botter/frame/CaptionLogicTest.java
 "$JAVA" -cp "$OUT" com.botter.frame.CaptionLogicTest
+"$JAVAC" -d "$OUT" app/src/com/botter/frame/Placement.java tests/com/botter/frame/PlacementTest.java
+"$JAVA" -cp "$OUT" com.botter.frame.PlacementTest

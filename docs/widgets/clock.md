@@ -11,8 +11,10 @@ A big, high-contrast `HH:mm` at the bottom right of the photo slideshow. Time on
 | Time size | 167 sp | `ClockService.TIME_SP` |
 | Margin to screen edge | 16 dp | `ClockService.MARGIN` |
 | Background | none; halo behind the digits | `Halo.java` |
-| Panel padding | 12 dp horizontal, 6 dp vertical | in `add()` |
+| Panel padding | 12 dp horizontal, 6 dp vertical | `PAD_X`, `PAD_Y` |
+| Visible gap to the weather | 55 dp | `WEATHER_GAP` |
 | Font | Inter bold (bundled `app/assets/inter.ttf`, bold is synthesized) | in `add()` |
+| Width | set from the current time text (the digits are proportional); the weather moves with it | `showWeather()` |
 
 All three overlays share the halo (`Halo.java`) so they look like one family.
 
